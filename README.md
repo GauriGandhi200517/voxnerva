@@ -33,13 +33,12 @@ Run the included unit tests with `npm test` using a compatible Node.js version. 
 ## 📄 Résumé-to-interview preparation (v1.2)
 
 Paste résumé text or select a local TXT or text-based PDF (10 MB, 20 pages). PDF.js is vendored from the project's existing local reader under its Apache 2.0 license; it extracts text only, not OCR. Review and correct extracted text, select up to six exact résumé facts, and confirm. The app creates a deterministic speaking outline for self-introduction, project walkthrough, and skill application using only selected details, with explicit placeholders for missing information. It never invents employers, achievements, names, contributions or metrics. Your role selection tailors the framing. This feature works without downloading any AI models.
+Résumé text and confirmed snippets are transient in-tab state. A separate unchecked-by-default one-message opt-in can include up to 1,600 characters of selected facts in the optional local AI coach; the experimental model may err. Clear résumé also clears the coach chat; clearing the session or reloading clears résumé data. No résumé is sent to a remote inference service. Contact-like lines are excluded from selectable facts on a best-effort basis; review all selected snippets yourself.
+
+New source: resume-engine.js, resume.js, pdf.min.mjs, pdf.worker.min.mjs, PDFJS-LICENSE.txt. All existing eight themes and the Reflected Voice logo are retained.
 
 ## 📌 Creator
 **Gauri Gandhi** — AI & Machine Learning enthusiast and developer.
 
 > Practice is progress. The objective is a more concrete, truthful answer—not a score.
 
-
-Résumé text and confirmed snippets are transient in-tab state. A separate unchecked-by-default one-message opt-in can include up to 1,600 characters of selected facts in the optional local AI coach; the experimental model may err. Clear résumé also clears the coach chat; clearing the session or reloading clears résumé data. No résumé is sent to a remote inference service. Contact-like lines are excluded from selectable facts on a best-effort basis; review all selected snippets yourself.
-
-New source: resume-engine.js, resume.js, pdf.min.mjs, pdf.worker.min.mjs, PDFJS-LICENSE.txt. All existing eight themes and the Reflected Voice logo are retained.

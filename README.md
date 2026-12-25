@@ -1,4 +1,4 @@
-# 🎙️ VoxNerva
+# <img src="icon.svg" width="40" height="40" alt="VoxNerva reflected voice logo"> VoxNerva
 ### Find your voice. Own your interview.
 
 A browser-first rehearsal workspace for students and job seekers, **designed by Gauri Gandhi**. Practice deliberately, listen back, review your words, and retry with actionable observations—not hiring predictions.
@@ -13,7 +13,9 @@ A browser-first rehearsal workspace for students and job seekers, **designed by 
 - **Observe** confirmed-text word count, recognized filler terms, adjacent repetitions, and words per minute with a known duration. Compare against the previous take for the same question.
 - **Behavioral practice** with a STAR checklist and structured self-review; no invented results or automated technical grading.
 - **Optional experimental local interview coach** using SmolLM2-360M-Instruct. It sees typed questions and the selected interview prompt; inclusion of up to the first 1,800 characters of a confirmed transcript requires a per-message checkbox; recent chat messages remain in this tab until Clear chat. No audio or remote inference. The small model may produce generic, inaccurate, or role-confused replies; the curated checklist and text metrics are the dependable core practice features.
-- **Four studio palettes** (Canopy, Aurora, Daylight, Rose Quartz), accessible form controls, and an original sample answer.
+- **Eight studio palettes**, grouped into four dark themes (Canopy, Aurora, Ocean Night, Plum Noir) and four light themes (Daylight, Rose Quartz, Matcha Mist, Warm Sand). Your choice is remembered locally; changing it does not interrupt a practice session.
+
+The original reflected-voice mark folds a waveform into a V, for the logo, browser icon, and studio hero.
 
 ## 🔒 Local-first design
 - Audio and transcripts are held in memory in your tab, never automatically sent to an inference service or stored in browser storage. The theme preference alone is saved locally.

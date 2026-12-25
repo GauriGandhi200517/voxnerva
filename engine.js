@@ -59,3 +59,7 @@ export function coachPayload({question,interviewPrompt,confirmedTranscript,inclu
  if(includeConfirmed&&!confirmedTranscript)throw Error('Confirm & analyze your answer before including it.');
  return {question:q,interviewPrompt:String(interviewPrompt||'').slice(0,300),transcript:includeConfirmed?String(confirmedTranscript).slice(0,1800):null,history:Array.isArray(history)?history.slice(-4).filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').map(x=>({role:x.role,content:x.content.slice(0,600)})):[]};
 }
+
+// Theme identifiers stay stable across releases so old preferences continue to work.
+export const THEMES=Object.freeze(['dark','aurora','ocean','plum','light','rose','matcha','sand']);
+export const validTheme=value=>THEMES.includes(value)?value:'dark';

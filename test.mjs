@@ -34,3 +34,26 @@ test('theme text, status, focus and primary button contrast',()=>{
   assert.ok(contrast(colors.a,colors.on)>=4.5,theme+' primary button');
  }
 });
+
+import {resumeCandidates,chosenFacts,resumePlan,coachResumeEvidence,EXAMPLE} from './resume-engine.js';
+test('resume facts: exact selected lines, skip headings and contact, deduplicate',()=>{
+  const facts=resumeCandidates('SKILLS\nPython\nPython\nexample@example.com\nPROJECTS\nBuilt a test dashboard');
+  assert.deepEqual(facts.map(x=>x.text),['Python','Built a test dashboard']);
+  assert.deepEqual(chosenFacts(facts,[1]).map(x=>x.text),['Built a test dashboard']);
+});
+test('resume outline: uses confirmed evidence and honest missing-detail placeholders',()=>{
+  const facts=chosenFacts(resumeCandidates(EXAMPLE),[2,3]);
+  const plans=resumePlan(facts,'ai');
+  assert.equal(plans.length,3);
+  assert.ok(plans[0].say.includes(facts[0].text));
+  assert.ok(plans[0].say.includes('AI / ML'));
+  assert.ok(plans[1].say.includes('[verified result or lesson]'));
+  assert.ok(!plans[0].say.includes('B.Tech'));
+  assert.deepEqual(resumePlan([]),[]);
+});
+test('resume coach evidence is opt-in, selection only, capped',()=>{
+  const facts=chosenFacts(resumeCandidates(EXAMPLE),[1]);
+  assert.equal(coachResumeEvidence(facts,false),null);
+  assert.equal(coachResumeEvidence(facts,true),facts[0].text);
+  assert.throws(()=>coachResumeEvidence([],true));
+});
